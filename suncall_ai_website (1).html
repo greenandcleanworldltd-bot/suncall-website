@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suncall AI - Advanced Reasoning Model</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a1023;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 16, 35, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(10, 16, 35, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00f0ff;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #00f0ff;
+        }
+
+        .get-started-btn {
+            background-color: #00f0ff;
+            color: #0a1023;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .get-started-btn:hover {
+            background-color: #00d4d4;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #00f0ff;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        #hero {
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            margin-bottom: 3rem;
+        }
+
+        .hero-headline {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 0%, #00f0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subheadline {
+            font-size: 1.25rem;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            border: 2px solid transparent;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #00f0ff;
+            border: 2px solid #00f0ff;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(0, 240, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: #00f0ff;
+            color: #0a1023;
+            border: 2px solid #00f0ff;
+        }
+
+        .btn-primary:hover {
+            background-color: #00d4d4;
+            border-color: #00d4d4;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 900px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 240, 255, 0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Features Section */
+        #features {
+            padding: 6rem 2rem;
+            background-color: #0f1629;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #ffffff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: rgba(10, 16, 35, 0.5);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background-color: rgba(10, 16, 35, 0.8);
+            border-color: rgba(0, 240, 255, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #00f0ff;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-text {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+
+        /* API Section */
+        #api {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .api-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .api-code {
+            background-color: #000000;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.05);
+        }
+
+        .api-code-line {
+            color: #00f0ff;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .api-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .api-content p {
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .api-link {
+            color: #00f0ff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .api-link:hover {
+            transform: translateX(5px);
+        }
+
+        /* Use Cases Section */
+        #usecases {
+            padding: 6rem 2rem;
+            background-color: #0f1629;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .usecases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .usecase-card {
+            background-color: rgba(10, 16, 35, 0.5);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .usecase-card:hover {
+            background-color: rgba(10, 16, 35, 0.8);
+            border-color: rgba(0, 240, 255, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .usecase-icon {
+            font-size: 2.5rem;
+            color: #00f0ff;
+            margin-bottom: 1rem;
+        }
+
+        .usecase-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        #cta {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(0, 240, 255, 0.02) 100%);
+            border-top: 1px solid rgba(0, 240, 255, 0.1);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            text-align: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-subtitle {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            background-color: #0f1629;
+            border-top: 1px solid rgba(0, 240, 255, 0.1);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-left {
+            font-size: 1rem;
+            color: #b0b0b0;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #00f0ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background-color: rgba(10, 16, 35, 0.98);
+                padding: 1rem;
+                gap: 1rem;
+                border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-headline {
+                font-size: 2.5rem;
+            }
+
+            .hero-subheadline {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .btn {
+                width: auto;
+            }
+
+            #hero {
+                padding: 7rem 1rem 4rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .api-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .usecases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-headline {
+                font-size: 2rem;
+            }
+
+            .hero-subheadline {
+                font-size: 0.95rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .feature-card,
+            .usecase-card {
+                padding: 1.5rem;
+            }
+
+            .api-code {
+                padding: 1.5rem;
+            }
+
+            .api-code-line {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <div class="logo">Suncall AI</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#api">API</a></li>
+                <li><a href="#cta">Pricing</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="https://suncall-ai.lovable.app/" class="get-started-btn" target="_blank">Get Started</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-headline">AI that thinks, plans, and acts.</h1>
+            <p class="hero-subheadline">Suncall AI is a stateful, long-context reasoning model. It powers agents that can accomplish complex tasks over long horizons.</p>
+            <div class="hero-buttons">
+                <a href="https://drive.google.com/file/d/1G5pnVcj6oJJBl3_v59v1hIwu4D8h9GQe/view?usp=drive_link" class="btn btn-outline" target="_blank">See How It Works</a>
+                <a href="https://calendly.com/greenandcleanworld-ltd/new-meeting" class="btn btn-primary" target="_blank">Try Suncall AI</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <h2 class="section-title">Why Suncall AI?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                <h3 class="feature-title">Stateful Reasoning</h3>
+                <p class="feature-text">Maintains context and state over long interactions, enabling complex problem-solving that adapts to user needs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-infinity"></i></div>
+                <h3 class="feature-title">Long Context</h3>
+                <p class="feature-text">Processes and remembers vast amounts of information in a single session, eliminating context window limitations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="feature-title">Reliable & Secure</h3>
+                <p class="feature-text">Built with enterprise-grade security and reliability at its core, trusted by leading organizations worldwide.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3 class="feature-title">Agentic Actions</h3>
+                <p class="feature-text">Goes beyond chat. Takes autonomous actions to complete user-defined goals with precision and efficiency.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Section -->
+    <section id="api">
+        <div class="api-container">
+            <div class="api-code">
+                <div class="api-code-line">client = SuncallAI(api_key="sk_...")</div>
+                <div class="api-code-line"></div>
+                <div class="api-code-line">agent = client.agents.create(</div>
+                <div class="api-code-line">&nbsp;&nbsp;name="research_agent",</div>
+                <div class="api-code-line">&nbsp;&nbsp;model="novamind-v1",</div>
+                <div class="api-code-line">&nbsp;&nbsp;instructions="Analyze market trends"</div>
+                <div class="api-code-line">)</div>
+                <div class="api-code-line"></div>
+                <div class="api-code-line">response = agent.execute(</div>
+                <div class="api-code-line">&nbsp;&nbsp;task="Latest tech industry analysis"</div>
+                <div class="api-code-line">)</div>
+            </div>
+            <div class="api-content">
+                <h2>Powerful Developer API</h2>
+                <p>Integrate Suncall's advanced reasoning capabilities directly into your applications with our clean and well-documented API. Build intelligent agents that work autonomously on complex tasks.</p>
+                <a href="#" class="api-link">Read the API Docs <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section id="usecases">
+        <h2 class="section-title">Built for the future of automation.</h2>
+        <div class="usecases-grid">
+            <div class="usecase-card">
+                <div class="usecase-icon"><i class="fas fa-briefcase"></i></div>
+                <h3 class="usecase-title">Enterprise Workflows</h3>
+            </div>
+            <div class="usecase-card">
+                <div class="usecase-icon"><i class="fas fa-flask"></i></div>
+                <h3 class="usecase-title">Research & Analysis</h3>
+            </div>
+            <div class="usecase-card">
+                <div class="usecase-icon"><i class="fas fa-code"></i></div>
+                <h3 class="usecase-title">Developer Tools</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta">
+        <h2 class="cta-title">Start building with Suncall AI today.</h2>
+        <p class="cta-subtitle">Join the forefront of autonomous AI.</p>
+        <button class="btn btn-primary" style="padding: 1.25rem 2.5rem; font-size: 1.1rem;">Get Started for Free</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">© 2024 Suncall AI. All rights reserved.</div>
+            <ul class="footer-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('nav')) {
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
